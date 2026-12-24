@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LexiAnki PDF Reader</title><link rel="stylesheet" href="pdf.css"></head>
+<body>
+<header>
+ <div class="brand"><strong>LexiAnki</strong><span>PDF Reader</span></div>
+ <label class="file-button" for="file">Open PDF</label><input id="file" type="file" accept=".pdf,application/pdf">
+ <span id="filename" class="filename">No file open</span>
+ <div class="controls">
+  <button id="prev" disabled aria-label="Previous page">‹</button><input id="page" type="number" min="1" value="1" disabled aria-label="Page number"><span id="count">/ 0</span><button id="next" disabled aria-label="Next page">›</button>
+  <button id="minus" disabled aria-label="Zoom out">−</button><span id="zoom">100%</span><button id="plus" disabled aria-label="Zoom in">+</button><button id="fit" disabled>Fit width</button>
+  <a href="settings.html" target="_blank">Settings</a>
+ </div>
+</header>
+<div class="subbar"><span>Select text and press <kbd>Shift+W</kbd> for a word or <kbd>Shift+S</kbd> for a sentence.</span><div><button id="word" disabled>Translate word</button><button id="sentence" disabled>Translate sentence</button></div></div>
+<div id="status" role="status" aria-live="polite"></div>
+<main id="viewer"><section id="empty"><h1>Read a local PDF</h1><p>Choose a PDF or drop it here. Select text to translate and add to Anki without leaving the reader.</p><label class="file-button large" for="file">Choose a PDF</label><p class="muted">The file stays on this device. Only text you choose to translate is sent to your selected translation provider.</p></section><div id="sheet" hidden></div></main>
+<script type="module" src="src/pdf.js"></script>
+</body></html>

@@ -1,0 +1,13 @@
+<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LexiAnki | Settings</title><link rel="stylesheet" href="style.css">
+<main><header><h1>LexiAnki Settings</h1><a href="pdf.html" target="_blank">Open PDF Reader</a></header>
+<section class="card"><h2>Translation provider</h2><label for="provider">Provider</label><select id="provider"><option value="mymemory">MyMemory (free, quota-limited)</option><option value="manual">Manual / Google Translate</option><option value="custom">Custom JSON provider</option></select>
+<p class="hint">MyMemory requires no payment card, but has usage limits and varying quality. Manual mode sends nothing automatically.</p>
+<div id="custom" hidden><label for="endpoint">Provider URL</label><input id="endpoint" type="url" class="ltr" placeholder="http://localhost:5000/translate"><p class="hint">POST JSON: text, source, target → translation. Authorize this host before using it.</p><button id="authorize">Authorize provider</button></div>
+</section>
+<section class="card"><h2>Quick popup</h2><label><input id="translateContext" type="checkbox" style="width:auto"> Also translate the context sentence (uses more quota)</label><p class="hint">Alt+Shift+W: word · Alt+Shift+S: sentence · Alt+Shift+P: word preview. Saving always requires confirmation. Customize shortcuts at chrome://extensions/shortcuts. These shortcuts send selected text to the translation provider.</p><h2>Shift+W shortcut (optional)</h2><p class="hint">This shortcut requires website access. It only triggers when text is selected and you are not typing. Keystrokes are not logged or sent.</p><div class="row"><button id="enableShort">Enable Shift+W</button><button id="disableShort">Disable</button></div><p id="shortStatus" class="hint"></p></section><section class="card"><h2>AnkiConnect</h2><div class="row"><button id="test">Test connection and load decks</button></div>
+<label for="deck">Deck</label><input id="deck" class="ltr" list="decks"><datalist id="decks"></datalist>
+<label for="model">Note type</label><input id="model" class="ltr" list="models"><datalist id="models"></datalist>
+<div class="grid"><div><label for="frontField">Front field</label><input id="frontField" class="ltr"></div><div><label for="backField">Back field</label><input id="backField" class="ltr"></div></div>
+<p class="hint">AnkiConnect address: http://127.0.0.1:8765. If connection is rejected, allow only the exact extension origin in AnkiConnect configuration:</p><code id="origin" dir="ltr"></code>
+</section><button id="save" class="primary">Save settings</button><p id="status" role="status" aria-live="polite"></p>
+</main><script type="module" src="src/settings.js"></script></html>

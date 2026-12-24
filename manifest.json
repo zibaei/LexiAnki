@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "LexiAnki",
+  "version": "0.6.0",
+  "description": "Capture English words and sentences, translate into Persian, and save to Anki.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "https://api.mymemory.translated.net/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "LexiAnki"
+  },
+  "options_page": "settings.html",
+  "commands": {
+    "quick-word": {
+      "suggested_key": {
+        "default": "Alt+Shift+W"
+      },
+      "description": "Translate selected word in popup"
+    },
+    "quick-sentence": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Translate selected sentence in popup"
+    },
+    "preview-only": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "Translate selected text without saving"
+    }
+  },
+  "externally_connectable": {
+    "ids": [
+      "ldjdddcdlmahljeknmehepnkajkfpdjo"
+    ]
+  }
+}

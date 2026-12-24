@@ -1,0 +1,15 @@
+<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LexiAnki | New card</title><link rel="stylesheet" href="style.css">
+<main><header><h1>LexiAnki</h1><div class="row"><a href="pdf.html" target="_blank">Open PDF Reader</a><a href="settings.html" target="_blank">Settings</a></div></header>
+<section class="card"><h2>New card</h2>
+<label for="mode">Card type</label><select id="mode"><option value="word">Word</option><option value="sentence">Sentence</option></select>
+<label for="text">English text (front)</label><textarea id="text" dir="ltr"></textarea>
+<div class="row"><button id="speak">Listen</button><button id="google">Open Google Translate</button></div>
+<label for="translation">Persian translation (back)</label><textarea id="translation" dir="auto"></textarea>
+<div class="row"><button id="translate">Translate text</button><small id="provider"></small></div>
+<p class="hint">The Translate button sends the text to your selected provider. Review and edit the translation before saving.</p>
+<label for="context">Source sentence or example</label><textarea id="context" dir="ltr"></textarea>
+<label for="contextTranslation">Sentence translation (optional)</label><textarea id="contextTranslation" dir="auto"></textarea>
+<button id="translateContext">Translate sentence</button>
+<label for="source">Source link (optional)</label><input id="source" type="url" class="ltr">
+</section><section class="card"><h2>Save to Anki</h2><p id="destination" class="muted"></p><button id="save" class="primary">Add to Anki</button><p id="status" role="status" aria-live="polite"></p></section>
+</main><script type="module" src="src/review.js"></script></html>
