@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "LexiAnki",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Capture English words and sentences, translate into Persian, and save to Anki.",
   "permissions": [
     "activeTab",

@@ -1,12 +1,13 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {COMPANION_ID} from '../src/companion-id.js';
 
 test('shortcut translates only, even when old quickSave setting is true; explicit save adds one note',async()=>{
- const handlers={};const updates=[];const network=[];const tabs=[];
+ const handlers={};const updates=[];const network=[];const tabs=[];const routed=[];
  const on=name=>({addListener(fn){handlers[name]=fn;}});
  const realFetch=globalThis.fetch;
  globalThis.chrome={
-   tabs:{create:async options=>{tabs.push(options);}},runtime:{id:'test-id',onInstalled:on('installed'),onMessage:on('message')},
+   tabs:{create:async options=>{tabs.push(options);}},runtime:{id:'test-id',onInstalled:on('installed'),onMessage:on('message'),sendMessage:async(...args)=>{routed.push(args);return {ok:true};}},
    contextMenus:{onClicked:on('context')},commands:{onCommand:on('command')},
    action:{onClicked:on('action'),setBadgeText:async()=>{}},
    storage:{local:{get:async defaults=>({...defaults,quickSave:true})}},
@@ -23,6 +24,9 @@ test('shortcut translates only, even when old quickSave setting is true; explici
  };
  try{
    await import('../src/background.js');
+   await handlers.context({menuItemId:'word',selectionText:'PDF word',pageUrl:'chrome-extension://'+COMPANION_ID+'/file:///book.pdf'},{id:7});
+   assert.deepEqual(routed,[[COMPANION_ID,{type:'lexi-pdf-context-menu',tabId:7,mode:'word',selection:'PDF word'}]]);
+   assert.deepEqual(network,[]);assert.deepEqual(updates,[]);
    await handlers.command('quick-word',{id:1,url:'https://example.com'});
    assert.deepEqual(network,['translate']);
    assert.equal(updates.at(-1)[2],'ready');

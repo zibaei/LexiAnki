@@ -1,4 +1,4 @@
-# LexiAnki v0.6.0
+# LexiAnki v0.6.1
 
 A personal Chrome Manifest V3 extension for capturing English words and sentences, translating them into Persian, and creating Anki flashcards. The complete user interface and developer documentation are in English. Translation output remains Persian.
 
@@ -116,7 +116,8 @@ Disable the original PDF Viewer extension before loading the companion to avoid
 two PDF handlers competing. Enable Developer mode, select Load unpacked,
 pick the `PDF-Viewer-LexiAnki` folder, and enable Allow access to file URLs
 for it. Open a PDF, click the LexiAnki toolbar button and paste the LexiAnki ID.
-Select text and press Shift+W (word) or Shift+S (sentence). Review or edit the
+Select text and press Shift+W (word) or Shift+S (sentence), or right-click and
+choose the LexiAnki translation action. Review or edit the
 translation and click Save to Anki when ready. Google Translate and pronunciation
 are still available. No card is saved automatically.
 

@@ -1,5 +1,6 @@
 import {makeEntry,saveNote,translateEntry,getSettings} from './quick.js';
 import {showPopup,updatePopup} from './popup.js';
+import {isCompanionTab,forwardPdfSelection} from './pdf-context.js';
 
 chrome.runtime.onInstalled.addListener(async()=>{
   await chrome.contextMenus.removeAll();
@@ -68,10 +69,15 @@ async function openCapture(tab){
 }
 function isPdfReader(tab){return Boolean(tab?.url&&chrome.runtime.getURL&&tab.url.startsWith(chrome.runtime.getURL('pdf.html')));}
 async function dispatchCapture(tab,info,mode){
+ if(isCompanionTab(tab,info)){
+   const ok=await forwardPdfSelection(tab,info,mode);
+   if(tab?.id!==undefined)await badge(tab.id,ok?'':'!');
+   return;
+ }
  if(isPdfReader(tab)){await chrome.runtime.sendMessage({type:'lexi-pdf-command',tabId:tab.id,mode,fromToolbar:Boolean(info)}).catch(()=>{});return;}
  await quickCapture(tab,info,mode);
 }
-chrome.contextMenus.onClicked.addListener((info,tab)=>{if(['word','sentence'].includes(info.menuItemId))dispatchCapture(tab,info,info.menuItemId).catch(console.error);});
+chrome.contextMenus.onClicked.addListener((info,tab)=>{if(['word','sentence'].includes(info.menuItemId))return dispatchCapture(tab,info,info.menuItemId).catch(console.error);});
 chrome.commands.onCommand.addListener(async(command,tab)=>{
   const t=tab||(await chrome.tabs.query({active:true,currentWindow:true}))[0];
   if(t?.id===undefined)return;
